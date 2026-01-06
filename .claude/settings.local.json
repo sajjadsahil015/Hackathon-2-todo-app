@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh repo create:*)",
+      "Bash(git fetch --all --prune)",
+      "Bash(cat)",
+      "Bash(.specify/scripts/bash/setup-plan.sh --json)",
+      "Bash(cat:*)",
+      "Bash(python3:*)"
+    ]
+  }
+}
