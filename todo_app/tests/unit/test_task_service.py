@@ -6,8 +6,8 @@ from pathlib import Path
 # Add src to path for imports
 sys.path.insert(0, str(Path(__file__).parent.parent.parent / "src"))
 
-from services.task_service import TaskService
-from models.task import TaskStorage
+from src.services.task_service import TaskService
+from src.models.task import TaskStorage
 
 
 class TestTaskServiceAdd:

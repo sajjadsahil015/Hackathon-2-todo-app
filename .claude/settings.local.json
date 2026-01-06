@@ -6,7 +6,20 @@
       "Bash(cat)",
       "Bash(.specify/scripts/bash/setup-plan.sh --json)",
       "Bash(cat:*)",
-      "Bash(python3:*)"
+      "Bash(python3:*)",
+      "Bash(.specify/scripts/bash/check-prerequisites.sh --json --require-tasks --include-tasks)",
+      "Bash(git checkout -b 001-todo-console)",
+      "Bash(mkdir -p todo_app/src/display)",
+      "Bash(uv sync)",
+      "Bash(uv run pytest tests/unit/test_rich_display.py -v)",
+      "Bash(uv run pytest tests/unit/test_task_service.py -v)",
+      "Bash(uv run pytest tests/integration/test_cli_integration.py::TestCLIAdd::test_add_task_success -v)",
+      "Bash(uv run pytest tests/integration/ -v)",
+      "Bash(uv run pytest tests/integration/test_cli_integration.py::TestCLIAdd::test_add_task_empty_description -v)",
+      "Bash(uv run pytest)",
+      "Bash(uv run python -m src.main add \"Test task\")",
+      "Bash(uv run python -m src.main list)",
+      "Bash(git add -A)"
     ]
   }
 }

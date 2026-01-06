@@ -1,10 +1,13 @@
 [project]
 name = "todo-app"
 version = "0.1.0"
-description = "A simple console-based Todo application"
+description = "A simple console-based Todo application with Rich formatting and Prompt Toolkit"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "rich>=13.0.0",
+    "prompt-toolkit>=3.0.0",
+]
 
 [project.scripts]
 todo = "src.main:main"

@@ -1,6 +1,6 @@
 """Task service for business logic operations."""
 from typing import Optional
-from models.task import Task, TaskStorage
+from ..models.task import Task, TaskStorage
 
 
 class TaskService:

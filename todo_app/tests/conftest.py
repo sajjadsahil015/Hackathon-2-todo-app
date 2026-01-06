@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "src"))
 @pytest.fixture
 def fresh_storage():
     """Provide a fresh TaskStorage instance for each test."""
-    from models.task import TaskStorage
+    from src.models.task import TaskStorage
     storage = TaskStorage()
     return storage
 
@@ -18,7 +18,7 @@ def fresh_storage():
 @pytest.fixture
 def task_service(fresh_storage):
     """Provide a TaskService instance with fresh storage."""
-    from services.task_service import TaskService
+    from src.services.task_service import TaskService
     return TaskService(storage=fresh_storage)
 
 

@@ -3,9 +3,9 @@ import argparse
 import sys
 from typing import Optional
 
-from services.task_service import TaskService
-from cli.cli_controller import CLIController
-from utils.validation import validate_task_id, validate_description, ValidationError
+from .services.task_service import TaskService
+from .display.rich_display import RichDisplay
+from .utils.validation import validate_task_id, validate_description, ValidationError
 
 
 # Exit codes as per CLI contract
@@ -14,8 +14,9 @@ EXIT_ERROR = 1
 EXIT_INVALID_ARGS = 2
 
 
-# Global service instance (in-memory storage)
+# Global service instance and display (in-memory storage)
 _service: Optional[TaskService] = None
+_display: Optional[RichDisplay] = None
 
 
 def get_service() -> TaskService:
@@ -26,22 +27,30 @@ def get_service() -> TaskService:
     return _service
 
 
+def get_display() -> RichDisplay:
+    """Get or create the global RichDisplay instance."""
+    global _display
+    if _display is None:
+        _display = RichDisplay()
+    return _display
+
+
 def cmd_add(args) -> int:
     """Handle the 'add' command."""
     try:
         description = validate_description(args.description)
         task = get_service().add_task(description)
-        print(f"Task added with ID: {task.id}")
+        get_display().display_success_message(f"Task added with ID: {task.id}")
         return EXIT_SUCCESS
     except ValidationError as e:
-        print(CLIController.format_error(str(e)), file=sys.stderr)
+        get_display().display_error_message(str(e))
         return EXIT_INVALID_ARGS
 
 
 def cmd_list(args) -> int:
     """Handle the 'list' command."""
     tasks = get_service().get_all_tasks()
-    print(CLIController.format_task_list(tasks))
+    get_display().display_task_list(tasks)
     return EXIT_SUCCESS
 
 
@@ -53,13 +62,13 @@ def cmd_update(args) -> int:
 
         task = get_service().update_task(task_id, description)
         if task:
-            print(f"Task {task_id} updated successfully.")
+            get_display().display_success_message(f"Task {task_id} updated successfully.")
             return EXIT_SUCCESS
         else:
-            print(CLIController.format_error(f"Task with ID {task_id} not found."), file=sys.stderr)
+            get_display().display_error_message(f"Task with ID {task_id} not found.")
             return EXIT_ERROR
     except ValidationError as e:
-        print(CLIController.format_error(str(e)), file=sys.stderr)
+        get_display().display_error_message(str(e))
         return EXIT_INVALID_ARGS
 
 
@@ -69,13 +78,13 @@ def cmd_delete(args) -> int:
         task_id = validate_task_id(args.id)
 
         if get_service().delete_task(task_id):
-            print(f"Task {task_id} deleted successfully.")
+            get_display().display_success_message(f"Task {task_id} deleted successfully.")
             return EXIT_SUCCESS
         else:
-            print(CLIController.format_error(f"Task with ID {task_id} not found."), file=sys.stderr)
+            get_display().display_error_message(f"Task with ID {task_id} not found.")
             return EXIT_ERROR
     except ValidationError as e:
-        print(CLIController.format_error(str(e)), file=sys.stderr)
+        get_display().display_error_message(str(e))
         return EXIT_INVALID_ARGS
 
 
@@ -86,13 +95,13 @@ def cmd_complete(args) -> int:
 
         task = get_service().mark_complete(task_id)
         if task:
-            print(f"Task {task_id} marked as complete.")
+            get_display().display_success_message(f"Task {task_id} marked as complete.")
             return EXIT_SUCCESS
         else:
-            print(CLIController.format_error(f"Task with ID {task_id} not found."), file=sys.stderr)
+            get_display().display_error_message(f"Task with ID {task_id} not found.")
             return EXIT_ERROR
     except ValidationError as e:
-        print(CLIController.format_error(str(e)), file=sys.stderr)
+        get_display().display_error_message(str(e))
         return EXIT_INVALID_ARGS
 
 
@@ -103,13 +112,13 @@ def cmd_incomplete(args) -> int:
 
         task = get_service().mark_incomplete(task_id)
         if task:
-            print(f"Task {task_id} marked as incomplete.")
+            get_display().display_success_message(f"Task {task_id} marked as incomplete.")
             return EXIT_SUCCESS
         else:
-            print(CLIController.format_error(f"Task with ID {task_id} not found."), file=sys.stderr)
+            get_display().display_error_message(f"Task with ID {task_id} not found.")
             return EXIT_ERROR
     except ValidationError as e:
-        print(CLIController.format_error(str(e)), file=sys.stderr)
+        get_display().display_error_message(str(e))
         return EXIT_INVALID_ARGS
 
 

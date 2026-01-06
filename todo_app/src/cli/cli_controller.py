@@ -1,59 +1,56 @@
 """CLI controller for task display formatting."""
-from models.task import Task
+from typing import List
+from ..models.task import Task
+from ..display.rich_display import RichDisplay
 
 
 class CLIController:
     """Controller for CLI display operations."""
 
-    @staticmethod
-    def format_task(task: Task) -> str:
-        """Format a single task for display.
+    def __init__(self):
+        """Initialize the CLI controller with Rich display."""
+        self.display = RichDisplay()
+
+    def display_task_list(self, tasks: List[Task]) -> None:
+        """Display a formatted list of tasks using Rich.
 
         Args:
-            task: The task to format
-
-        Returns:
-            Formatted string representation of the task
+            tasks: List of tasks to display
         """
-        status = "[X]" if task.completed else "[ ]"
-        return f"{task.id}. {status} {task.description}"
+        self.display.display_task_list(tasks)
 
-    @staticmethod
-    def format_task_list(tasks: list[Task]) -> str:
-        """Format a list of tasks for display.
-
-        Args:
-            tasks: List of tasks to format
-
-        Returns:
-            Formatted string representation of all tasks
-        """
-        if not tasks:
-            return "No tasks found."
-
-        lines = [CLIController.format_task(task) for task in tasks]
-        return "\n".join(lines)
-
-    @staticmethod
-    def format_success(message: str) -> str:
-        """Format a success message.
+    def display_success_message(self, message: str) -> None:
+        """Display a success message using Rich.
 
         Args:
             message: The success message
-
-        Returns:
-            Formatted success message
         """
-        return message
+        self.display.display_success_message(message)
 
-    @staticmethod
-    def format_error(message: str) -> str:
-        """Format an error message.
+    def display_error_message(self, message: str) -> None:
+        """Display an error message using Rich.
 
         Args:
             message: The error message
+        """
+        self.display.display_error_message(message)
+
+    def display_warning_message(self, message: str) -> None:
+        """Display a warning message using Rich.
+
+        Args:
+            message: The warning message
+        """
+        self.display.display_warning_message(message)
+
+    def get_input(self, prompt: str, password: bool = False) -> str:
+        """Get input from user using Rich prompt.
+
+        Args:
+            prompt: The prompt message
+            password: Whether to hide the input
 
         Returns:
-            Formatted error message
+            User input string
         """
-        return f"Error: {message}"
+        return self.display.get_input(prompt, password)
